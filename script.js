@@ -97,6 +97,43 @@ function updateAvailableHours() {
   });
 }
 
+// Atualiza o painel lateral de agendamentos
+function updateScheduleView() {
+  const morning = document.getElementById("period-morning");
+  const afternoon = document.getElementById("period-afternoon");
+  const night = document.getElementById("period-night");
+
+  morning.innerHTML = "";
+  afternoon.innerHTML = "";
+  night.innerHTML = "";
+
+  const date = dateInput.value;
+  const filtered = schedules.filter((s) => s.date === date);//pega somente agendamentos do dia atual e coloa na lista certa
+
+  filtered.forEach((s) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <strong>${s.hour}</strong>
+      <span>${s.client}</span>
+      <img src="./src/assets/cancel.svg" alt="Cancelar" class="cancel-icon" />
+    `;
+
+    li.querySelector(".cancel-icon").addEventListener("click", () => {
+      schedules = schedules.filter(
+        (item) => !(item.date === s.date && item.hour === s.hour)
+      );
+      localStorage.setItem("schedules", JSON.stringify(schedules));
+      updateScheduleView();
+      updateAvailableHours();
+    });
+
+    if (s.hour < "13:00") morning.appendChild(li);
+    else if (s.hour < "19:00") afternoon.appendChild(li);
+    else night.appendChild(li);
+  });
+}
+
+
 // Atualiza quando muda a data
 dateInput.addEventListener("change", () => {
   updateScheduleView();
