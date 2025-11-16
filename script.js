@@ -10,3 +10,5 @@ let schedules = JSON.parse(localStorage.getItem("schedules")) || [];//Recuperar 
 // Atualiza a tela ao carregar
 updateAvailableHours();
 updateScheduleView();
+
+// selecionar horario 
