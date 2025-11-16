@@ -73,3 +73,33 @@ form.addEventListener("submit", async (event) => {
     alert("Erro ao salvar no servidor. Verifique se o PHP está rodando.");
   }
 });
+
+// Atualiza lista de horários disponíveis/ocupados
+function updateAvailableHours() {
+  const date = dateInput.value;
+  const dailySchedules = schedules.filter((s) => s.date === date);//retorna apenasps da data selecionada
+
+  allHours.forEach((h) => {
+    const hourValue = h.getAttribute("value");
+    const isOccupied = dailySchedules.some((s) => s.hour === hourValue);
+
+    h.classList.remove("hour-selected", "hour-available", "hour-unavailable");
+//verifica se o horario esta ocupado ou não
+    if (isOccupied) {
+      h.classList.add("hour-unavailable");
+      h.style.opacity = "0.5";
+      h.style.cursor = "not-allowed";
+    } else {
+      h.classList.add("hour-available");
+      h.style.opacity = "1";
+      h.style.cursor = "pointer";
+    }
+  });
+}
+
+// Atualiza quando muda a data
+dateInput.addEventListener("change", () => {
+  updateScheduleView();
+  updateAvailableHours();
+});
+
