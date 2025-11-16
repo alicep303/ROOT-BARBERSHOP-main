@@ -103,3 +103,22 @@ dateInput.addEventListener("change", () => {
   updateAvailableHours();
 });
 
+// carrega agendamentos do servidor agendamentos.json
+window.addEventListener("DOMContentLoaded", () => {
+  fetch("./agendamentos.json")
+    .then((res) => res.json())
+    .then((data) => {
+      if (Array.isArray(data)) {
+        schedules = data;
+        localStorage.setItem("schedules", JSON.stringify(data));
+        updateAvailableHours();
+        updateScheduleView();
+      }
+    })
+    .catch(() => {
+      console.log("Nenhum agendamento encontrado no servidor ainda.");
+    });
+});
+
+
+
