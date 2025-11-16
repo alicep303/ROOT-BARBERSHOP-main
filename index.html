@@ -38,68 +38,27 @@
 
         <span class="label">Horários</span>
         <ul id="hours" class="hours" aria-label="Horários disponíveis de manhã">
-          <!-- Exemplo: Manhã -->
-          <li data-period="morning" class="hour-period">Manhã</li>
-          <li data-period="morning" value="09:00" class="hour hour-available">
-            09:00
-          </li>
-          <li data-period="morning" value="10:00" class="hour hour-available">
-            10:00
-          </li>
-          <li data-period="morning" value="11:00" class="hour hour-unavailable">
-            11:00
-          </li>
-          <li data-period="morning" value="12:00" class="hour hour-available">
-            12:00
-          </li>
-          <!-- Exemplo: Tarde  -->
-          <li data-period="morning" class="hour-period">Tarde</li>
-          <li
-            data-period="afternoon"
-            value="13:00"
-            class="hour hour-unavailable"
-          >
-            13:00
-          </li>
-          <li
-            data-period="afternoon"
-            value="14:00"
-            class="hour hour-unavailable"
-          >
-            14:00
-          </li>
-          <li data-period="afternoon" value="15:00" class="hour hour-available">
-            15:00
-          </li>
-          <li
-            data-period="afternoon"
-            value="16:00"
-            class="hour hour-unavailable"
-          >
-            16:00
-          </li>
-          <li
-            data-period="afternoon"
-            value="17:00"
-            class="hour hour-unavailable"
-          >
-            17:00
-          </li>
-          <li data-period="afternoon" value="18:00" class="hour hour-available">
-            18:00
-          </li>
-          <!-- Exemplo: Noite -->
-          <li data-period="morning" class="hour-period">Noite</li>
+          <!-- Manhã -->
+          <li class="hour-period">Manhã</li>
+            <li value="09:00" class="hour">09:00</li>
+            <li value="10:00" class="hour">10:00</li>
+            <li value="11:00" class="hour">11:00</li>
+            <li value="12:00" class="hour">12:00</li>
 
-          <li data-period="night" value="19:00" class="hour hour-available">
-            19:00
-          </li>
-          <li data-period="night" value="20:00" class="hour hour-available">
-            20:00
-          </li>
-          <li data-period="night" value="21:00" class="hour hour-unavailable">
-            21:00
-          </li>
+          <!-- Tarde  -->
+            <li class="hour-period">Tarde</li>
+            <li value="13:00" class="hour">13:00</li>
+            <li value="14:00" class="hour">14:00</li>
+            <li value="15:00" class="hour">15:00</li>
+            <li value="16:00" class="hour">16:00</li>
+            <li value="17:00" class="hour">17:00</li>
+            <li value="18:00" class="hour">18:00</li>
+
+          <!-- Noite -->
+         <li class="hour-period">Noite</li>
+            <li value="19:00" class="hour">19:00</li>
+            <li value="20:00" class="hour">20:00</li>
+            <li value="21:00" class="hour">21:00</li>
         </ul>
 
         <label for="client" class="label">Cliente</label>
@@ -185,4 +144,5 @@
       </aside>
     </div>
   </body>
+  <script src="script.js"></script>
 </html>
