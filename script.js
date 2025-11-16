@@ -11,4 +11,65 @@ let schedules = JSON.parse(localStorage.getItem("schedules")) || [];//Recuperar 
 updateAvailableHours();
 updateScheduleView();
 
-// selecionar horario 
+// selecionar horario  quando a pessoa clicar na lsita de horarios verifica 
+hoursList.addEventListener("click", (e) => {
+  const target = e.target;//const criada para representar  onde o usuario clicou 
+  if (!target.classList.contains("hour")) return;
+  if (target.classList.contains("hour-unavailable")) return;
+
+  allHours.forEach((h) => h.classList.remove("hour-selected"));
+  target.classList.add("hour-selected");
+  selectedHour = target.getAttribute("value");//guada dentro da variavel o horario
+});
+
+//envio doformulario 
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const date = dateInput.value;
+  const client = clientInput.value.trim();
+
+  if (!date || !client || !selectedHour) {
+    alert("Preencha todos os campos e selecione um horário!");
+    return;
+  }
+
+  // Verifica conflito local
+  const conflict = schedules.find((s) => s.date === date && s.hour === selectedHour);
+  if (conflict) {
+    alert("Este horário já está ocupado!");
+    return;
+  }
+
+  const newSchedule = { date, hour: selectedHour, client };
+
+  // --- Envio para o servidor PHP ---
+  try {
+    const resp = await fetch("./save.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newSchedule),
+    });
+
+    const result = await resp.json().catch(() => null);
+
+    if (!resp.ok) {
+      const msg = result && result.message ? result.message : `Erro do servidor: ${resp.status}`;
+      alert(msg);
+      return;
+    }
+
+    alert(result && result.message ? result.message : "Agendamento salvo!");
+
+    //atualiza localStorage e UI
+    schedules.push(newSchedule);
+    localStorage.setItem("schedules", JSON.stringify(schedules));
+    form.reset();
+    selectedHour = null;
+    updateScheduleView();
+    updateAvailableHours();
+  } catch (err) {
+    console.error("Erro ao conectar com o servidor:", err);
+    alert("Erro ao salvar no servidor. Verifique se o PHP está rodando.");
+  }
+});
